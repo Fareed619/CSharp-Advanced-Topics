@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/01-Delegates-Events/">
+    <File Path="01-Delegates-Events/README.md" />
+    <Project Path="01-Delegates-Events/Delegates-Events/Delegates-Events.csproj" Id="5fa637c3-2fb7-4921-b7c0-89ac2a93a0a6" />
+  </Folder>
+  <Folder Name="/02-Serialization/">
+    <File Path="02-Serialization/README.md" />
+    <Project Path="02-Serialization/Serialization/Serialization.csproj" Id="2efe4161-3d74-421d-b4e3-5035f7747fd6" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+</Solution>

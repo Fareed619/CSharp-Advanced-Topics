@@ -1,5 +1,10 @@
 <Solution>
   <Folder Name="/01-Delegates-Events/">
+    <File Path="01-Delegates-Events/Challenges-Tasks/Challenge[1].md" />
+    <File Path="01-Delegates-Events/Challenges-Tasks/Challenge[2].md" />
+    <File Path="01-Delegates-Events/docs/DelegateVsEvent.md" />
+    <File Path="01-Delegates-Events/docs/Multicast.md" />
+    <File Path="01-Delegates-Events/docs/StaticVsInstanceDelegatesAndEvents.md" />
     <File Path="01-Delegates-Events/README.md" />
     <Project Path="01-Delegates-Events/Delegates-Events/Delegates-Events.csproj" Id="5fa637c3-2fb7-4921-b7c0-89ac2a93a0a6" />
   </Folder>

@@ -136,16 +136,8 @@ This project currently establishes the foundation for:
 
 - JSON serialization and deserialization.
 - XML serialization and deserialization.
+- Binary serialization and deserialization.
 - Separating serialization logic from file-storage operations.
 - Understanding in-memory data versus file-based data.
-
-### Future Work
-
-- Implement binary serialization using a modern binary serialization format.
-- Explore the differences between JSON, XML, and binary serialization.
-- Improve error handling and validation.
-- Compare serialization performance and file sizes.
-
-**Note:** Binary serialization has not been implemented yet. It is planned for a later stage.
 
 The main goal is to understand how different formats represent data, how C# objects are reconstructed, and how to organize these responsibilities in a clean and reusable way.

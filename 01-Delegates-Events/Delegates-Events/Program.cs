@@ -30,12 +30,13 @@ namespace Delegates_Events {
         static public decimal MonthlySalaryWithBonus(clsEmployee employee) {
             // Add 10% bonus
 
-            return employee.Salary *= 1.1m;
+            return employee.Salary * 1.1m;
         }
 
 
         static void Main(string[] args) {
 
+            // This is for challenge 2
 
             EmployeeServices service = new EmployeeServices();
 

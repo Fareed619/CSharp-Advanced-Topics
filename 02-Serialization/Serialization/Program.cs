@@ -72,6 +72,40 @@ namespace Serialization {
             ProductService.PrintProducts(DeserializedProductsXML);
 
 
+
+            // Serialization
+            byte[] binaryData = ProductService.SerializeListOfProductsBinary(Products);
+            FileService.SaveBytes("Products.cbor", binaryData);
+            ProductService.PrintBinary(binaryData);
+
+
+            // Deserialization
+            byte[] loadedData = FileService.ReadBytes("Products.cbor");
+            List<Product> deserializedProducts = ProductService.DeserializeListOfProductsBinary(loadedData);
+            ProductService.PrintProducts(deserializedProducts);
+
+
+
+
+            // This is how to Serialize and Deserialize one Product to Binary
+
+            var product = new Product {
+                ID = 1,
+                Name = "Mouse",
+                Price = 15.50m,
+                Quantity = 3,
+                IsAvailable = true
+            };
+
+            byte[] bytes = ProductService.SerializeProductBinary(product);    // object -> bytes
+            File.WriteAllBytes("product.bin", bytes);    // bytes -> file
+            ProductService.PrintBinary(bytes);
+
+            byte[] saved = File.ReadAllBytes("product.bin");  // file -> bytes
+            Product copy = ProductService.DeserializeProductBinary(saved);         // bytes -> object
+
+            Console.WriteLine(copy.Name);                // Mouse
+
         }
     }
 }

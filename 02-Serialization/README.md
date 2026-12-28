@@ -3,30 +3,26 @@
 > A practical introduction to serialization, deserialization,
 > application state, memory, and common data formats.
 
-
 ## 🚀 Before You Start
 
 Not familiar with **Serialization in C#**? No worries! Here's how to get started:
 
 1. **Start with the basics:** Read [this article](YOUR_ARTICLE_LINK) to understand the fundamentals of serialization and how it works in C#.
 
-2. **Explore the implementation:** Head over to the `Serialization` folder. You'll find a console application containing a `README.md` file and practical implementations of the three serialization formats:
+2. **Practice and apply:** Once you've understood the concepts, you're ready to move on to the challenges and tasks.
+
+3. **Check The Solution:** Head over to the `Serialization` folder. You'll find a console application and practical implementations of the three serialization formats:
    - XML Serialization
    - JSON Serialization
    - Binary Serialization
 
-3. **Practice and apply:** Once you've understood the concepts and explored the examples, you're ready to move on to the challenges and tasks.
+You will find the classes of each challenge in a specific folder And the result in `Solutions.md`.
 
 **Already familiar with serialization?**
 
 If you already have a solid understanding of the concept, feel free to skip the introduction and jump straight into the challenges!
 
 **Happy Coding!** 💻
-
-
-
-
-
 
 ## 1. What is serialization?
 
@@ -41,7 +37,7 @@ data in a suitable format.
 
 For example, a C# object:
 
-``` csharp
+```csharp
 var product = new Product
 {
     Id = 10,
@@ -52,7 +48,7 @@ var product = new Product
 
 could be serialized to JSON:
 
-``` json
+```json
 {
   "id": 10,
   "name": "Laptop",
@@ -68,7 +64,7 @@ are different representations.
 Deserialization is the reverse process: reading serialized data and
 reconstructing an object from it.
 
-``` text
+```text
 C# object -- serialize --> JSON text
 C# object <-- deserialize -- JSON text
 ```
@@ -81,16 +77,16 @@ send the result.
 
 Common reasons include:
 
--   **Persisting data:** Save information to a file so it can be loaded
-    later.
--   **Communicating between applications:** Send data through HTTP APIs,
-    message queues, or other network protocols.
--   **Interoperability:** Exchange data between applications written in
-    different programming languages.
--   **Storing application settings:** Preserve preferences such as
-    theme, language, or notification settings.
--   **Caching and messaging:** Store or transfer data in a format that
-    another component can read.
+- **Persisting data:** Save information to a file so it can be loaded
+  later.
+- **Communicating between applications:** Send data through HTTP APIs,
+  message queues, or other network protocols.
+- **Interoperability:** Exchange data between applications written in
+  different programming languages.
+- **Storing application settings:** Preserve preferences such as
+  theme, language, or notification settings.
+- **Caching and messaging:** Store or transfer data in a format that
+  another component can read.
 
 ## 3. Understanding memory, state, and persistence
 
@@ -103,7 +99,7 @@ in memory allocated to that process.
 
 For example:
 
-``` csharp
+```csharp
 var player = new Player
 {
     Name = "Alex",
@@ -128,10 +124,10 @@ condition at a particular moment.
 
 Examples:
 
--   A game's current level, score, and inventory.
--   A shopping cart's selected products and quantities.
--   A user's application preferences.
--   The current status of an order in a business system.
+- A game's current level, score, and inventory.
+- A shopping cart's selected products and quantities.
+- A user's application preferences.
+- The current status of an order in a business system.
 
 State can change while the application runs. If a player earns points,
 the score changes; that updated score is part of the new state.
@@ -150,7 +146,7 @@ A common workflow is:
 4.  Later, the application reads the saved data.
 5.  It deserializes that data and restores the relevant objects.
 
-``` text
+```text
                  APPLICATION RUNNING
               Objects and state in RAM
                          |
@@ -195,7 +191,7 @@ state to a JSON file.
 
 ### Step 1: Define the state model
 
-``` csharp
+```csharp
 public class GameState
 {
     public string PlayerName { get; set; } = "";
@@ -207,7 +203,7 @@ public class GameState
 
 ### Step 2: Create the current state in memory
 
-``` csharp
+```csharp
 var currentGame = new GameState
 {
     PlayerName = "Alex",
@@ -229,7 +225,7 @@ object will not be available the next time the program starts.
 
 This example uses the built-in `System.Text.Json` library.
 
-``` csharp
+```csharp
 using System.Text.Json;
 
 string json = JsonSerializer.Serialize(
@@ -243,15 +239,12 @@ File.WriteAllText("savegame.json", json);
 The file `savegame.json` now contains a readable representation of the
 player's progress:
 
-``` json
+```json
 {
   "PlayerName": "Alex",
   "Level": 5,
   "Score": 850,
-  "Inventory": [
-    "Sword",
-    "Health Potion"
-  ]
+  "Inventory": ["Sword", "Health Potion"]
 }
 ```
 
@@ -259,7 +252,7 @@ player's progress:
 
 When the game starts again:
 
-``` csharp
+```csharp
 string json = File.ReadAllText("savegame.json");
 
 GameState? restoredGame =
@@ -293,7 +286,7 @@ JSON is a text-based data format built around objects (name/value
 pairs), arrays, and values such as strings, numbers, booleans, and
 `null`.
 
-``` json
+```json
 {
   "id": 10,
   "name": "Laptop",
@@ -301,28 +294,28 @@ pairs), arrays, and values such as strings, numbers, booleans, and
 }
 ```
 
--   Human-readable and generally compact.
--   Widely used by REST APIs, web apps, mobile apps, and configuration
-    files.
--   Supported by many programming languages.
+- Human-readable and generally compact.
+- Widely used by REST APIs, web apps, mobile apps, and configuration
+  files.
+- Supported by many programming languages.
 
 ### XML --- Extensible Markup Language
 
 XML is a text-based markup format that represents data using nested
 elements and attributes.
 
-``` xml
+```xml
 <Product Id="10">
     <Name>Laptop</Name>
     <Price>1200</Price>
 </Product>
 ```
 
--   Human-readable, with explicit opening and closing tags.
--   Supports attributes, namespaces, and schema validation (for example,
-    XSD).
--   Common in SOAP services, enterprise integrations, and some
-    configuration/document formats.
+- Human-readable, with explicit opening and closing tags.
+- Supports attributes, namespaces, and schema validation (for example,
+  XSD).
+- Common in SOAP services, enterprise integrations, and some
+  configuration/document formats.
 
 ### Binary serialization
 
@@ -333,7 +326,7 @@ protocol.
 
 A short illustrative byte sequence might look like:
 
-``` text
+```text
 01001000 01100001 00110101 ...
 ```
 
@@ -342,10 +335,10 @@ serializer.
 
 Examples of modern binary formats include:
 
--   **Protocol Buffers (Protobuf):** A schema-based format often used
-    with gRPC and service-to-service communication.
--   **MessagePack:** A compact binary format with a data model similar
-    to JSON.
+- **Protocol Buffers (Protobuf):** A schema-based format often used
+  with gRPC and service-to-service communication.
+- **MessagePack:** A compact binary format with a data model similar
+  to JSON.
 
 Binary formats can reduce message size and improve processing efficiency
 in some scenarios, but the result depends on the format, data, and
@@ -359,25 +352,29 @@ MessagePack when binary encoding is appropriate.
 
 ## 6. JSON vs XML vs binary
 
-  -----------------------------------------------------------------------
-  Feature           JSON              XML               Binary formats
-  ----------------- ----------------- ----------------- -----------------
-  Representation    Text              Text              Bytes
+---
 
-  Human-readable    Yes               Yes               Usually not
-                                                        directly
+Feature JSON XML Binary formats
 
-  Typical structure Objects and       Elements and      Depends on format
-                    arrays            attributes        
+---
 
-  Typical use       REST APIs and web SOAP and          Efficient service
-                    apps              integrations      communication and
-                                                        messaging
+Representation Text Text Bytes
 
-  Compatibility     Broad language    Broad language    Depends on the
-                    support           support           format and
-                                                        schema/protocol
-  -----------------------------------------------------------------------
+Human-readable Yes Yes Usually not
+directly
+
+Typical structure Objects and Elements and Depends on format
+arrays attributes
+
+Typical use REST APIs and web SOAP and Efficient service
+apps integrations communication and
+messaging
+
+Compatibility Broad language Broad language Depends on the
+support support format and
+schema/protocol
+
+---
 
 There is no format that is best for every situation. Choose based on
 interoperability, existing system requirements, schema needs, message
@@ -388,7 +385,7 @@ size, performance, and tooling.
 .NET includes `System.Text.Json`, which provides `JsonSerializer` for
 serializing and deserializing JSON.
 
-``` csharp
+```csharp
 using System.Text.Json;
 
 // Object -> JSON
@@ -405,20 +402,20 @@ automatically when an API action returns an object.
 
 ## 8. Key takeaways
 
--   An **object** is an instance of a type that exists in the running
-    application's memory.
--   **Memory (RAM)** holds the application's current working data while
-    the process runs.
--   **State** describes the application's condition at a particular
-    moment.
--   **Serialization** converts objects or state into a format that can
-    be stored or transmitted.
--   **Deserialization** reconstructs objects from that representation.
--   **Persistence** means storing data so it can be recovered later.
--   JSON and XML are text-based formats; binary formats represent data
-    as bytes.
--   Serialization does not automatically save data to a database or
-    file. Your application must perform that storage operation.
+- An **object** is an instance of a type that exists in the running
+  application's memory.
+- **Memory (RAM)** holds the application's current working data while
+  the process runs.
+- **State** describes the application's condition at a particular
+  moment.
+- **Serialization** converts objects or state into a format that can
+  be stored or transmitted.
+- **Deserialization** reconstructs objects from that representation.
+- **Persistence** means storing data so it can be recovered later.
+- JSON and XML are text-based formats; binary formats represent data
+  as bytes.
+- Serialization does not automatically save data to a database or
+  file. Your application must perform that storage operation.
 
 ## 9. Further learning
 
@@ -432,7 +429,7 @@ Suggested next topics:
 6.  Schema evolution, validation, and versioning.
 7.  Protobuf and MessagePack when binary formats are useful.
 
-------------------------------------------------------------------------
+---
 
-*Learning note: Serialization is the bridge between in-memory objects
-and data representations that can be stored or exchanged.*
+_Learning note: Serialization is the bridge between in-memory objects
+and data representations that can be stored or exchanged._

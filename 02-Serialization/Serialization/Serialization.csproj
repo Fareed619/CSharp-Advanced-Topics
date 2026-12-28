@@ -67,9 +67,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Challenge[2]_Classes\Student.cs" />
+    <Compile Include="Challenge[2]_Classes\StudentService.cs" />
     <Compile Include="FileService.cs" />
-    <Compile Include="Product.cs" />
-    <Compile Include="ProductService.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

@@ -1,6 +1,6 @@
 # C# Serialization Challenges
 
-## Challenge 1 --- JSON Serialization Basics
+## Challenge 1 --- JSON & XML & Binary Serialization for Product
 
 **Scenario:** You're developing an inventory system. You need to save
 product information into a JSON file.
@@ -24,7 +24,7 @@ product information into a JSON file.
 
 ------------------------------------------------------------------------
 
-## Challenge 2 --- XML Serialization Basics
+## Challenge 2 --- JSON & XML & Binary Serialization for Student
 
 **Scenario:** You're building a student management system. You need to
 store student records in an XML file so they can be loaded later.

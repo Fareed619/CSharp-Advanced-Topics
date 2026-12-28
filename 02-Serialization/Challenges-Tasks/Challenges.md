@@ -16,11 +16,11 @@ product information into a JSON file.
     -   `IsAvailable`
 3.  Create at least three `Product` objects.
 4.  Store them in a `List<Product>`.
-5.  Serialize the list into JSON.
-6.  Save the JSON into `products.json`.
-7.  Read the file.
-8.  Deserialize the JSON back into a `List<Product>`.
-9.  Display all products in the console.
+5.  Serialize & Deserialize the list using JSON.
+6.  Serialize & Deserialize the list using XML.
+7.  Serialize & Deserialize the list using Binary.
+8.  Display XML And JSON String + Binary Format in the console After Serialization. ( You now may assume that you have to use StringReader/StringWriter instead of StreamReader/StreamWriter with XML).
+9.  Display all products in the console After Deserialization.
 
 ------------------------------------------------------------------------
 
@@ -38,12 +38,12 @@ store student records in an XML file so they can be loaded later.
     -   `Grade`
 3.  Create at least five `Student` objects.
 4.  Store them in a collection.
-5.  Create an `XmlSerializer` for the collection.
-6.  Serialize the collection into XML.
-7.  Save the XML into `students.xml`.
-8.  Read the file.
+5.  Serialize & Deserialize the list using JSON.
+6.  Serialize & Deserialize the list using XML.
+7.  Serialize & Deserialize the list using Binary.
+8.  Don't Display XML And JSON String + Binary Format in the console After Serialization.
 9.  Deserialize the XML back into a collection of students.
-10. Display all students in the console.
+10. Display all students in the console After Deserialization.
 
 ------------------------------------------------------------------------
 

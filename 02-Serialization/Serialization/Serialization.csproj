@@ -69,6 +69,12 @@
   <ItemGroup>
     <Compile Include="Challenge[2]_Classes\Student.cs" />
     <Compile Include="Challenge[2]_Classes\StudentService.cs" />
+    <Compile Include="Challenge[3]_Classes\BankAccount .cs" />
+    <Compile Include="Challenge[3]_Classes\BankAccountService.cs" />
+    <Compile Include="Challenge[4]_Classes\Customer.cs" />
+    <Compile Include="Challenge[4]_Classes\Order.cs" />
+    <Compile Include="Challenge[4]_Classes\OrderItem.cs" />
+    <Compile Include="Challenge[4]_Classes\OrderService.cs" />
     <Compile Include="FileService.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -77,6 +83,7 @@
     <None Include="App.config" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

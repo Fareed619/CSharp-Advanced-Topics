@@ -1,4 +1,6 @@
 ﻿using Serialization.Challenge_2__Classes;
+using Serialization.Challenge_3__Classes;
+using Serialization.Challenge_4__Classes;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -14,7 +16,7 @@ namespace Serialization {
     internal class Program {
 
 
-       
+        static void Main(string[] args) {
 
 
         }

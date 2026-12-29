@@ -19,6 +19,11 @@ namespace Serialization {
             return File.ReadAllText(filePath);
         }
 
+        static public bool DoesFileExist(string filePath) {
+
+            return File.Exists(filePath);
+        }
+
 
         // Binary files
         public static void SaveBytes(string filePath, byte[] data) {
